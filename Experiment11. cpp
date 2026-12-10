@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    int age;
+};
+
+class Student : virtual public Person {
+public:
+    void show() {
+        cout << "I am a student." << endl;
+    }
+};
+
+class Employee : virtual public Person {
+public:
+    void show() {
+        cout << "I am an employee." << endl;
+    }
+};
+
+class TeachingAssistant : public Student, public Employee {
+public:
+    void displayAge() {
+        cout << "Age: " << age << endl;
+    }
+};
+
+int main() {
+    TeachingAssistant t;
+
+    // Virtual inheritance gives one shared Person base.
+    t.age = 22;
+    t.displayAge();
+
+    // Scope resolution removes ambiguity.
+    t.Student::show();
+    t.Employee::show();
+
+    return 0;
+}
