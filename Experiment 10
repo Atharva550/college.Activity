@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    void personDetails() {
+        cout << "Name: Rahul" << endl;
+    }
+};
+
+class Student : public Person {
+public:
+    void studentDetails() {
+        cout << "Roll number: 10" << endl;
+    }
+};
+
+class Vehicle {
+public:
+    void vehicleDetails() {
+        cout << "This is a vehicle." << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void carDetails() {
+        cout << "This is a car." << endl;
+    }
+};
+
+class ElectricCar : public Car {
+public:
+    void batteryDetails() {
+        cout << "This car runs on a battery." << endl;
+    }
+};
+
+int main() {
+    Student s;
+
+    cout << "Single inheritance:" << endl;
+    s.personDetails();
+    s.studentDetails();
+
+    ElectricCar e;
+
+    cout << "\nMultilevel inheritance:" << endl;
+    e.vehicleDetails();
+    e.carDetails();
+    e.batteryDetails();
+
+    return 0;
+}
